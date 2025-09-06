@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Curso Online de Latim – Lucas Soares de Freitas</title>
+  <meta name="description" content="Curso Online de Latim por Lucas Soares de Freitas: aulas organizadas em módulos, com vídeos incorporados do YouTube." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --parch: #f6f1e7;      /* pergaminho */
+      --ink:   #2b2b2b;      /* tinta */
+      --sepia: #6b5f4a;      /* sépia */
+      --accent:#8c3b2f;      /* vinho romano */
+      --accent2:#b29a6e;     /* dourado antigo */
+      --line:  #d8cfbf;      /* gravura */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--ink);
+      font-family: 'EB Garamond', serif;
+      background:
+        radial-gradient(1200px 600px at 50% -200px, #fff8 0%, #fff0 100%),
+        repeating-linear-gradient(90deg, #0001 0 1px, transparent 1px 320px),
+        linear-gradient(180deg,#fbf8f1, var(--parch));
+      background-attachment: fixed;
+    }
+    a{color:var(--accent); text-decoration-color: var(--accent2)}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+
+    header{
+      position:sticky;top:0;z-index:50;
+      background: linear-gradient(180deg, #fffdf9ee, #fffdf9cc);
+      border-bottom:1px solid var(--line);
+      backdrop-filter: blur(6px);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none}
+    .seal{width:42px;height:42px;border-radius:50%;
+      background:
+        radial-gradient(circle at 30% 30%, #fff8 0 30%, #0000 31%),
+        conic-gradient(from 0deg, var(--accent) 0 40%, var(--accent2) 40% 60%, var(--accent) 60% 100%);
+      box-shadow: inset 0 0 0 2px #0002, 0 2px 10px #0002;
+    }
+    .title{font-weight:700;letter-spacing:.5px}
+    .subtitle{font-family:'Spectral', serif; font-style:italic; color:var(--sepia)}
+
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:28px 0}
+    .hero h1{font-size:clamp(28px, 5vw, 56px);line-height:1.05;margin:0}
+    .scroll{font-variant:small-caps; letter-spacing:.06em; color:var(--sepia)}
+
+    .card{background: #fffdf9; border:1px solid var(--line); border-radius:14px; box-shadow:0 6px 24px #0001}
+    .pad{padding:18px}
+
+    .ribbon{display:inline-block; padding:6px 12px; background:linear-gradient(90deg,var(--accent), var(--accent2)); color:#fff; border-radius:999px; font-weight:600}
+
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .video-card{position:relative;overflow:hidden;border-radius:12px;background:#fff;border:1px solid var(--line)}
+    .thumb{aspect-ratio:16/9;width:100%;object-fit:cover;display:block;filter:saturate(.92) contrast(1.02)}
+    .vmeta{padding:12px}
+    .vtitle{margin:0 0 4px;font-size:18px;line-height:1.25}
+    .vdesc{margin:0;color:var(--sepia);font-size:14px}
+
+    .sections{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+    .chip{border:1px solid var(--line); background:#fff; padding:8px 12px; border-radius:999px; cursor:pointer}
+    .chip[aria-pressed="true"]{background:var(--accent); color:#fff; border-color:transparent}
+
+    .searchbar{display:flex;gap:10px;margin:8px 0 18px}
+    .input{flex:1;min-width:160px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);outline:none}
+    .input:focus{border-color:var(--accent2); box-shadow:0 0 0 4px #b29a6e55}
+    .btn{appearance:none;border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:12px;cursor:pointer}
+
+    .player{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+    .player.open{display:flex}
+    .frame{width:min(100%, 980px);aspect-ratio:16/9;border:none;border-radius:14px;box-shadow:0 30px 80px #000c}
+    .close{position:absolute;top:16px;right:16px}
+
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+    footer{color:var(--sepia);padding:26px 0}
+
+    @media (max-width: 900px){.hero{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+    @media (max-width: 780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    @media (max-width: 520px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="seal" aria-hidden="true"></span>
+        <div>
+          <div class="title">Curso Online de Latim</div>
+          <div class="subtitle">Lucas Soares de Freitas</div>
+        </div>
+      </a>
+      <nav class="sections" aria-label="Módulos">
+        <button class="chip" data-section="todas" aria-pressed="true">Todas</button>
+        <button class="chip" data-section="iniciante">Iniciante</button>
+        <button class="chip" data-section="morfologia">Morfologia</button>
+        <button class="chip" data-section="sintaxe">Sintaxe</button>
+        <button class="chip" data-section="traducoes">Traduções</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="ribbon">Lingua Latina Viva</span>
+        <h1>Aprenda Latim em aulas claras, progressivas e gratuitas</h1>
+        <p class="scroll">"Non scholae, sed vitae discimus" — Aprendemos não para a escola, mas para a vida.</p>
+        <div class="two" style="margin-top:14px">
+          <div class="card pad">
+            <strong>Como usar</strong>
+            <p>As aulas estão organizadas por tema. Use a busca para encontrar tópicos (por exemplo, <em>declinações</em>, <em>casos</em>, <em>verbos</em>).</p>
+          </div>
+          <div class="card pad">
+            <strong>Sobre o projeto</strong>
+            <p>Este site incorpora vídeos do YouTube. Assim, você assiste sem custo e com ótima performance em qualquer dispositivo.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="card pad">
+        <h3 style="margin-top:0">Conteúdos em destaque</h3>
+        <ul style="margin:0 0 8px 18px">
+          <li>Introdução à pronúncia clássica</li>
+          <li>Primeira e segunda declinações</li>
+          <li>Estratégias para tradução literal e idiomática</li>
+        </ul>
+        <p class="scroll" style="margin:8px 0 0">"Per aspera ad astra" — Pelas dificuldades, às estrelas.</p>
+      </aside>
+    </section>
+
+    <section aria-label="Galeria de vídeos">
+      <div class="searchbar">
+        <input class="input" id="q" placeholder="Buscar por título ou descrição… (ex.: 'declinações', 'caso acusativo')" />
+        <button class="btn" id="clear">Limpar</button>
+      </div>
+      <div class="grid" id="grid" role="list"></div>
+    </section>
+  </main>
+
+  <div class="player" id="player" aria-modal="true" role="dialog">
+    <button class="btn close" id="closePlayer" aria-label="Fechar">Fechar ✕</button>
+    <iframe class="frame" id="frame" allow="autoplay; picture-in-picture; fullscreen" allowfullscreen title="Reprodutor de vídeo"></iframe>
+  </div>
+
+  <footer class="container">
+    <p>© <span id="year"></span> Lucas Soares de Freitas — Curso Online de Latim.</p>
+  </footer>
+
+  <script>
+    // =============== CONFIGURAÇÃO ===============
+    // Playlist pública do curso (YouTube)
+    const PLAYLIST_ID = "PLx8jy8QrZ5IlnUpf5jvJcIAx3Oh9puJUf";
+
+    // Itens manuais opcionais (aparecem junto da playlist)
+    const VIDEOS_MANUAIS = [
+      { title: "Playlist completa – Curso de Latim", desc: "Assista na sequência.", url: `https://www.youtube.com/playlist?list=${PLAYLIST_ID}`, section: "iniciante" }
+    ];
+
+    // Estado
+    const VIDEOS = []; // será preenchido pela importação + manuais
+    const grid = document.getElementById('grid');
+    const q = document.getElementById('q');
+    const clearBtn = document.getElementById('clear');
+    const player = document.getElementById('player');
+    const frame = document.getElementById('frame');
+    const closePlayer = document.getElementById('closePlayer');
+    const chips = [...document.querySelectorAll('.chip[data-section]')];
+    let activeSection = 'todas';
+
+    function ytId(url){
+      try{
+        const u = new URL(url);
+        if(u.hostname.includes('youtu.be')) return u.pathname.slice(1);
+        if(u.hostname.includes('youtube.com')) return u.searchParams.get('v');
+      }catch(e){return null}
+      return null;
+    }
+    function makeThumb(url){
+      const id = ytId(url);
+      if(id) return `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(`
+        <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'>
+          <rect width='100%' height='100%' fill='white'/>
+          <rect width='100%' height='100%' fill='url(#p)'/>
+          <defs>
+            <linearGradient id='p' x1='0' y1='0' x2='1' y2='1'>
+              <stop offset='0' stop-color='#efe7d6'/>
+              <stop offset='1' stop-color='#f8f3e9'/>
+            </linearGradient>
+          </defs>
+          <g font-family='serif' fill='#6b5f4a' font-size='22'>
+            <text x='50%' y='48%' text-anchor='middle'>Prévia indisponível</text>
+            <text x='50%' y='60%' text-anchor='middle'>Clique para assistir</text>
+          </g>
+        </svg>`);
+    }
+    function providerEmbed(url){
+      // Playlist YouTube
+      const mPl = url.match(/[?&]list=([a-zA-Z0-9_-]+)/);
+      if(mPl){
+        const list = mPl[1];
+        return `https://www.youtube.com/embed/videoseries?list=${list}&autoplay=1`;
+      }
+      // Vídeo individual YouTube
+      const y = ytId(url);
+      if(y) return `https://www.youtube.com/embed/${y}?rel=0&autoplay=1`;
+      // Fallback
+      return url;
+    }
+
+    function render(list){
+      grid.innerHTML = '';
+      const filteredBySection = activeSection==='todas' ? list : list.filter(v => (v.section||'').toLowerCase()===activeSection);
+      const term = (q.value||'').toLowerCase();
+      const finalList = !term ? filteredBySection : filteredBySection.filter(v => (v.title+" "+(v.desc||'')).toLowerCase().includes(term));
+
+      if(!finalList.length){
+        grid.innerHTML = `<div class="card pad" style="grid-column:1/-1">Nenhuma aula encontrada.</div>`;
+        return;
+      }
+      finalList.forEach((v)=>{
+        const card = document.createElement('article');
+        card.className = 'video-card';
+        card.setAttribute('role','listitem');
+        card.innerHTML = `
+          <button style="all:unset;cursor:pointer;display:block" data-url='${v.url}' aria-label="Assistir: ${v.title}">
+            <img class="thumb" loading="lazy" alt="Miniatura de ${v.title}" src="${makeThumb(v.url)}"/>
+            <div class="vmeta">
+              <h3 class="vtitle">${v.title}</h3>
+              <p class="vdesc">${v.desc||''}</p>
+            </div>
+          </button>`;
+        grid.appendChild(card);
+      });
+    }
+
+    function currentList(){ return VIDEOS; }
+
+    q.addEventListener('input', ()=> render(currentList()));
+    clearBtn.addEventListener('click', ()=>{ q.value=''; render(currentList()); q.focus(); });
+
+    chips.forEach(ch => ch.addEventListener('click', ()=>{
+      chips.forEach(c => c.setAttribute('aria-pressed','false'));
+      ch.setAttribute('aria-pressed','true');
+      activeSection = ch.dataset.section;
+      render(currentList());
+    }));
+
+    // Player modal
+    grid.addEventListener('click', (e)=>{
+      const btn = e.target.closest('button[data-url]');
+      if(!btn) return;
+      const url = btn.getAttribute('data-url');
+      frame.src = providerEmbed(url);
+      player.classList.add('open');
+      document.body.style.overflow='hidden';
+    });
+    function close(){ frame.src=''; player.classList.remove('open'); document.body.style.overflow=''; }
+    document.getElementById('closePlayer').addEventListener('click', close);
+    player.addEventListener('click', (e)=>{ if(e.target===player) close(); });
+    window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') close(); });
+
+    // Autoimport RSS da playlist (sem API key)
+    async function autoImportFromPlaylist(){
+      if(!PLAYLIST_ID) return [];
+      const feedUrl = `https://www.youtube.com/feeds/videos.xml?playlist_id=${PLAYLIST_ID}`;
+      try{
+        const res = await fetch(feedUrl, {mode:'cors'});
+        if(!res.ok) throw new Error('Falha ao carregar RSS');
+        const text = await res.text();
+        const xml = new DOMParser().parseFromString(text, 'text/xml');
+        const entries = [...xml.querySelectorAll('entry')];
+        const items = entries.map(e => {
+          const title = e.querySelector('title')?.textContent?.trim() || 'Aula';
+          const id = e.querySelector('yt\\:videoId, videoId')?.textContent?.trim();
+          const url = id ? `https://www.youtube.com/watch?v=${id}` : (e.querySelector('link')?.getAttribute('href')||'');
+          // Heurística simples de seção
+          const t = title.toLowerCase();
+          let section = 'iniciante';
+          if(t.includes('declin') || t.includes('conjuga') || t.includes('particípio') || t.includes('subjuntivo')) section = 'morfologia';
+          if(t.includes('sintax') || t.includes('acusativo') || t.includes('dativo') || t.includes('ablativo') || t.includes('genitivo') || t.includes('locativo')) section = 'sintaxe';
+          if(t.includes('tradu') || t.includes('exerc')) section = 'traducoes';
+          return { title, desc: '', url, section };
+        });
+        return items;
+      }catch(err){
+        console.warn('Autoimport falhou:', err);
+        return [];
+      }
+    }
+
+    // Init
+    document.getElementById('year').textContent = new Date().getFullYear();
+    (async ()=>{
+      const auto = await autoImportFromPlaylist();
+      VIDEOS.splice(0, VIDEOS.length, ...auto, ...VIDEOS_MANUAIS);
+      render(currentList());
+    })();
+  </script>
+
+</body>
+</html>
